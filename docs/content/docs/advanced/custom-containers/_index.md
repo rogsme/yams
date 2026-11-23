@@ -4,7 +4,7 @@ title: Adding Custom Containers
 bookCollapseSection: true
 ---
 
-# Make YAMS Your Own!
+# Adding Custom Containers
 
 Want to add more containers to your YAMS setup? Maybe a cool new app you found, or something specific for your needs? No problem! YAMS makes it super easy to expand your media server with custom containers.
 

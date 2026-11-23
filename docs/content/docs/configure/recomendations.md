@@ -47,7 +47,7 @@ Learn about [torrent trackers](/docs/fundamentals/torrenting-and-vpns/#trackers)
 ### Check out new containers
 YAMS is just a docker compose file. You can add any containers you like, or even remove them completely!
 
-There are many many projects out there. Check out adding new containers for some common ones, and an example of adapting a brand new one to fit into YAM's
+There are many many projects out there. Check out [adding custom containers](/docs/advanced/custom-containers/) for some common ones, and an example of adapting a brand new one to fit into YAM's
 
 
 ### Make it yours!

@@ -17,11 +17,10 @@
       - [ ] Emby
       - [ ] Plex
       - [ ] Update running everything together
-      - [ ] Revamp recommendations
+      - [x] Revamp recommendations
     - [x] Write guide on moving install/media location
     - [ ] Write profilarr guide
     - [ ] Change wording of remote access guide
-    - [ ] Update portainer guide to account for the fact it is now an optional addon
     - [ ] Update Prowlarr guide to use http proxy
     - [x] Write port forwarding page (how to enable/disable it, how to automatically change the forwarded port)
   - [ ] Website functionality
