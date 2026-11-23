@@ -4,7 +4,7 @@ title: Adding Custom Containers
 bookCollapseSection: true
 ---
 
-# Make YAMS Your Own!
+# Adding Custom Containers
 
 Want to add more containers to your YAMS setup? Maybe a cool new app you found, or something specific for your needs? No problem! YAMS makes it super easy to expand your media server with custom containers.
 
@@ -32,13 +32,13 @@ INSTALL_DIRECTORY: Your YAMS install directory
 
 These make it super easy to keep your custom containers working in harmony with YAMS!
 
-## How to add a container
+## How to add a container (Seerr)
 
 > This specific guide will focus on adding Seerr, but the same principles apply to any container you want to add. Just make sure to check the container's documentation for any specific requirements.
 
 Let's learn how to adapt a docker compose entry for a new container and add it to your YAMS setup.
 
-Let's walk through adding [Seerr](https://seerr.dev/) - a fantastic request management app for your media server. You don't need to add this if you don't want! Check out the [Other Containers](#other-containers) section for more options, or adapt this section to add your own container.
+Let's walk through adding [Seerr](https://seerr.dev/) - a fantastic request management app for your media server. You don't need to add this if you don't want! Check out the [Other Containers](#other-containers) section for more options, or adapt these steps to a container of your choice.
 
 #### 1. First, open `_INSTALL_PATH_/docker-compose.custom.yaml`:
 ```bash
@@ -157,8 +157,7 @@ Keep in mind the torrent automations have the ability to delete downloads and ma
       - TZ=${TZ}
     volumes:
       - ${INSTALL_DIRECTORY}/config/qui:/config
-      # optional, but required for filesystem-enabled features like hardlink detection
-      - ${MEDIA_DIRECTORY}/downloads/torrents:/data/downloads/torrents
+      - ${MEDIA_DIRECTORY}:/data
 ```
 
 *If you want to jump straight into a guided setup, check out *[Seeding with Qui](/docs/advanced/custom-containers/qui)* for a setup where all torrents are seeded whilst the media remains in your server, and then smoothly removed after the item is watched in your streaming application.*

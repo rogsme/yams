@@ -29,7 +29,7 @@ readonly DEFAULT_MEDIA_DIR="/srv/media"
 readonly SUPPORTED_MEDIA_SERVICES=("jellyfin" "emby" "plex")
 readonly DEFAULT_MEDIA_SERVICE="jellyfin"
 readonly DEFAULT_VPN_SERVICE="protonvpn"
-readonly MEDIA_SUBDIRS=("tvshows" "movies" "music" "books" "downloads/usenet/complete" "downloads/usenet/incomplete" "downloads/torrents" "blackhole")
+readonly MEDIA_SUBDIRS=("tvshows" "movies" "music" "books" "downloads/usenet/complete" "downloads/usenet/incomplete" "downloads/torrents")
 # Color codes
 readonly RED='\033[0;31m'
 readonly GREEN='\033[0;32m'
@@ -444,6 +444,21 @@ configure_lidarr() {
     export setup_lidarr
 }
 
+configure_chaptarr() {
+    echo
+    echo
+    echo
+    log_info "Time to set up Chaptarr."
+    log_info "Chaptarr is used to query, add downloads to the download queue and index Audiobooks and Ebooks."
+    log_warning "Chaptarr is still in beta. It is mostly stable, but bugs and breaking changes are possible."
+    log_info "You can change this later by editing docker-compose.yaml."
+
+    read -p "Enable Chaptarr? (Y/n) [Default = y]: " setup_chaptarr
+    setup_chaptarr=${setup_chaptarr:-"y"}
+
+    export setup_chaptarr
+}
+
 running_services_location() {
     local host_ip
     host_ip=$(hostname -I | awk '{ print $1 }')
@@ -457,6 +472,7 @@ running_services_location() {
         ["Prowlarr"]="9696"
         ["Bazarr"]="6767"
         ["$media_service"]="$media_service_port"
+        ["Chaptarr"]="8789"
         ["Dozzle"]="8777"
     )
 
@@ -650,6 +666,13 @@ update_configuration_files() {
             log_error "Failed to disable Lidarr in docker-compose.yaml"
     fi
 
+    # Handle Chaptarr configuration
+    if [ "${setup_chaptarr,,}" != "y" ]; then
+        log_info "Disabling Chaptarr..."
+        sed -i '/disable the Chaptarr container/s|^[[:space:]]*#profiles:|    profiles:|' "$filename" || \
+            log_error "Failed to disable Chaptarr in docker-compose.yaml"
+    fi
+
     # Update YAMS CLI script
     log_info "Updating YAMS CLI configuration..."
     sed -i -e "s|<filename>|$filename|g" \
@@ -668,34 +691,6 @@ install_cli() {
     else
         log_error "Failed to install YAMS CLI. Check permissions ❌"
     fi
-}
-
-setup_dozzle_users() {
-    local dozzle_config_dir="$install_directory/config/dozzle"
-    local dozzle_users_file="$dozzle_config_dir/users.yml"
-    mkdir -p "$dozzle_config_dir"
-
-    if [ -s "$dozzle_users_file" ]; then
-        log_info "Keeping existing Dozzle users.yml"
-        return
-    fi
-
-    # bcrypt hash generated from a random 64 character string
-    local dummy_hash='$2b$11$8HxXT0N1zo5yE4Gdkh7Flu0dIj2vo.D9lqpduBpg/frXkySMjb7g6'
-
-    cat > "$dozzle_users_file" << YAMLEOF
-users:
-  yams:
-    email: ""
-    name: ""
-    password: $dummy_hash
-    filter: ""
-    roles: none
-YAMLEOF
-    chmod 600 "$dozzle_users_file" || \
-        log_error "Failed to secure Dozzle users.yml"
-
-    log_success "Dozzle users.yml created ✅"
 }
 
 set_permissions() {
@@ -735,15 +730,13 @@ configure_media_service
 configure_vpn
 configure_usenet
 configure_lidarr
+configure_chaptarr
 
 log_info "Configuring the docker-compose file for user \"$username\" in \"$install_directory\"..."
 
 # Copy and update configuration files
 copy_configuration_files
 update_configuration_files
-
-# Create locked Dozzle placeholder user so simple auth can boot
-setup_dozzle_users
 
 log_success "Everything installed correctly! 🎉"
 
