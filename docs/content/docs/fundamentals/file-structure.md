@@ -19,7 +19,6 @@ INSTALL_DIRECTORY=_INSTALL_PATH_
 The media directory is the main storage directory for your Docker containers. It is used by your downloaders (qBitTorrent, sabnzbd) to store torrents, and by Radarr/Sonarr to organise these media files into a nice folder structure Jellyfin then reads. Your media folder will look like this:
 ```text
 /srv/media/
-  ├── blackhole/
   ├── books/
   ├── downloads/
   │   ├── torrents/

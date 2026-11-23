@@ -67,7 +67,6 @@ Before you get the script up and running, you'll have to do some thinking about 
 
 ```
 _MEDIA_PATH_
-  ├── blackhole/
   ├── books/
   ├── downloads/
   │   ├── torrents/

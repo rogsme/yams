@@ -52,7 +52,7 @@ EOF
     for directory in \
         tvshows movies music books \
         downloads/usenet/complete downloads/usenet/incomplete \
-        downloads/torrents blackhole; do
+        downloads/torrents; do
         [ -d "$MEDIA_DIR/$directory" ]
     done
 
